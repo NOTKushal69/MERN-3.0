@@ -1,9 +1,9 @@
 const express=require('express'); // express module require garda it return function
+const connectionToDatabase = require('./database/connection');
 const app=express() //express function gets call and the returned resources(method) are stored in app variable
-
-
+connectionToDatabase()
 app.get("/",(req,res)=>{
-res.json({
+res.status(200).json({
   message:"hello bro"
 })
 })
@@ -19,3 +19,4 @@ message:"This is about page"
 app.listen(3799,()=>{
   console.log(`Successfully server started at portnumber ${3799}`)
 })
+//connecting string mongodb+srv://kushaltimilsina51_db_user:horizon123@cluster0.lxflgjo.mongodb.net/?appName=Cluster0
